@@ -1,1 +1,7 @@
 #requirements
+mlflow
+optuna
+pandas
+scikit-learn
+matplotlib
+jupyter
