@@ -1,7 +1,8 @@
-# Versions utilisées pour le TP (environnement conda mlflow-env, Python 3.12)
+# Versions utilisées pour obtenir les résultats du TP (Python 3.12)
 mlflow==3.18.0
 optuna==5.1.0
-pandas==3.1.1
-scikit-learn==1.9.1
-matplotlib==3.11.2
-jupyter==1.1.1
+pandas==2.2.2
+numpy==1.26.4
+scikit-learn==1.5.1
+matplotlib==3.9.2
+jupyter==1.0.0

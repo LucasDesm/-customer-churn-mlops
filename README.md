@@ -2,11 +2,6 @@
 
 Prédiction du désabonnement des clients (dataset *Telco Customer Churn*, Kaggle) avec un workflow MLOps : Git et GitHub pour la collaboration, Optuna pour l'optimisation des hyperparamètres, MLflow pour le suivi des expériences et le registre de modèles.
 
-| Étudiant | Modèle optimisé | Script | Run parent MLflow |
-|---|---|---|---|
-| Lucas Desmartin (A) | Random Forest | `src/optimize_random_forest.py` | `study_RandomForest` |
-| Chloé Goettelmann (B) | Logistic Regression | `src/optimize_logistic_regression.py` | `study_LogisticRegression` |
-
 ## Structure du projet
 
 ```
@@ -31,6 +26,8 @@ conda create -n mlflow-env python=3.12
 conda activate mlflow-env
 pip install -r requirements.txt
 ```
+
+Les versions de `requirements.txt` sont celles avec lesquelles les résultats du Random Forest et du modèle final ont été obtenus. Le Random Forest peut donner des résultats légèrement différents avec une autre version de scikit-learn. La régression logistique donne des résultats identiques avec scikit-learn 1.5.1 et 1.9.1.
 
 ## 2. Configuration du serveur MLflow
 
@@ -97,10 +94,10 @@ Le run parent enregistre l'évolution du F1-score (`trial_f1_score`), les meille
 
 Résultats sur la validation :
 
-| Modèle | Meilleur trial | F1 | Accuracy | Precision | Recall | ROC-AUC |
-|---|---|---|---|---|---|---|
-| Random Forest | 21 | **0,634** | 0,772 | 0,553 | 0,743 | 0,836 |
-| Logistic Regression | 24 | 0,627 | 0,750 | 0,519 | 0,791 | 0,835 |
+| Modèle             | Meilleur trial | F1              | Accuracy | Precision | Recall | ROC-AUC |
+| ------------------- | -------------- | --------------- | -------- | --------- | ------ | ------- |
+| Random Forest       | 21             | **0,634** | 0,772    | 0,553     | 0,743  | 0,836   |
+| Logistic Regression | 24             | 0,627           | 0,750    | 0,519     | 0,791  | 0,835   |
 
 ## 5. Reproduction du meilleur modèle
 
@@ -121,20 +118,20 @@ Le script :
 
 Modèle retenu : **Random Forest**, avec les hyperparamètres suivants :
 
-| Hyperparamètre | Valeur |
-|---|---|
-| n_estimators | 250 |
-| max_depth | 18 |
-| min_samples_split | 19 |
-| min_samples_leaf | 3 |
-| max_features | sqrt |
-| class_weight | balanced |
+| Hyperparamètre   | Valeur   |
+| ----------------- | -------- |
+| n_estimators      | 250      |
+| max_depth         | 18       |
+| min_samples_split | 19       |
+| min_samples_leaf  | 3        |
+| max_features      | sqrt     |
+| class_weight      | balanced |
 
 Résultats sur le test (1 409 clients) :
 
-| F1 | Accuracy | Precision | Recall | ROC-AUC |
-|---|---|---|---|---|
-| 0,636 | 0,764 | 0,538 | 0,778 | 0,842 |
+| F1    | Accuracy | Precision | Recall | ROC-AUC |
+| ----- | -------- | --------- | ------ | ------- |
+| 0,634 | 0,772    | 0,553     | 0,743  | 0,843   |
 
 Le modèle enregistré se charge ensuite avec :
 
